@@ -1,17 +1,17 @@
 import 'dart:async';
 import 'dart:math';
 import 'dart:math' as math;
-import 'package:vector_math/vector_math_64.dart' as vmath;
 import 'package:flutter/material.dart';
+import 'package:flutter_animation/utils/utils.dart';
 
-class AnimationContainerUI extends StatefulWidget {
-  const AnimationContainerUI({super.key});
+class AnimationContainerUI1 extends StatefulWidget {
+  const AnimationContainerUI1({super.key});
 
   @override
-  State<AnimationContainerUI> createState() => _AnimationContainerUIState();
+  State<AnimationContainerUI1> createState() => _AnimationContainerUI1State();
 }
 
-class _AnimationContainerUIState extends State<AnimationContainerUI> {
+class _AnimationContainerUI1State extends State<AnimationContainerUI1> {
 
   Color _boxColor = Colors.deepPurple;
   Color _boxColor2 = Colors.deepOrange;
@@ -21,6 +21,7 @@ class _AnimationContainerUIState extends State<AnimationContainerUI> {
   int boxPositionSecond = 0;
   double boxPositionX = 20;
   double boxPositionY = 20;
+  double boxPositionZ = 20;
 
   double _width = 150;
   double _height = 150;
@@ -48,29 +49,28 @@ class _AnimationContainerUIState extends State<AnimationContainerUI> {
         appBar: AppBar(
           title: Text("Animation Container"),
         ),
-        body: Center(
-          child: AnimatedContainer(
-            height: _width,
-            width: _height,
-            curve: Curves.easeIn,
-            duration: Duration(milliseconds: 1800),
-            //transform:Matrix4.translationValues(boxPositionX, boxPositionY, 0.0),
-            //transform: Matrix4.skew(.5, 0.5),
-            transform: Matrix4.identity()..rotateZ(-math.pi / 12),
-            decoration: BoxDecoration(
-              //color: _boxColor,
-              borderRadius: BorderRadius.circular(_borderRadius),
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                transform: GradientRotation(10.8),
-                colors: [
-                  _boxColor,
-                  _boxColor2,
-                ]
-              )
-            ),
+        body: AnimatedContainer(
+          height: _width,
+          width: _height,
+          curve: Curves.easeIn,
+          duration: Duration(milliseconds: 900),
+          transform:Matrix4.translationValues(boxPositionX, boxPositionY, boxPositionZ),
+          //transform: Matrix4.skew(.5, 0.5),
+          //transform: Matrix4.identity()..rotateZ(-math.pi / 12),
+          decoration: BoxDecoration(
+            //color: _boxColor,
+            borderRadius: BorderRadius.circular(_borderRadius),
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              transform: GradientRotation(10.8),
+              colors: [
+                _boxColor,
+                _boxColor2,
+              ]
+            )
           ),
+          child: Icon(Icons.computer, size: 30,),
         ),
         floatingActionButton: FloatingActionButton(
           onPressed: (){
@@ -79,6 +79,7 @@ class _AnimationContainerUIState extends State<AnimationContainerUI> {
                 boxPosition(time);
                 _onTap();
               });
+
             }
 
 
@@ -131,18 +132,22 @@ class _AnimationContainerUIState extends State<AnimationContainerUI> {
     if(boxPositionSecond == 1){
       boxPositionX = 20;
       boxPositionY = 20;
+      boxPositionZ = 0;
     }
     else if(boxPositionSecond == 2){
       boxPositionX = 280;
       boxPositionY = 20;
+      boxPositionZ = 200;
     }
     else if(boxPositionSecond == 3){
       boxPositionX = 280;
       boxPositionY = 380;
+      boxPositionZ = 50;
     }
     else if(boxPositionSecond == 4){
       boxPositionX = 20;
       boxPositionY = 380;
+      boxPositionZ = 60;
     }
 
     print("boxPositionSecond:$boxPositionSecond");

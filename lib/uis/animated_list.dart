@@ -3,6 +3,8 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import '../utils/utils.dart';
+
 class AnimatedListUI extends StatefulWidget {
   const AnimatedListUI({super.key});
 
@@ -88,6 +90,8 @@ class _AnimatedListUIState extends State<AnimatedListUI> {
     _listKey.currentState?.insertItem(0, duration: Duration(milliseconds: 400));
     print(item);
     print(_backgroundColor.length);
+
+    Utils.successMessage(mess: "Data has been saved successfully");
   }
   
   void removeItem(int index){
@@ -105,6 +109,8 @@ class _AnimatedListUIState extends State<AnimatedListUI> {
         );
       },
     );
+
+    Utils.failedMessage(mess: "Data has been deleted successfully");
   }
 
   void backgroundColor(){
